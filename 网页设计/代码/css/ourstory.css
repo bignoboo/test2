@@ -1,0 +1,323 @@
+/* 页面容器 */
+body {
+    background-color: #fef5e6;
+    font-size: 16px; /* 基础字体大小 */
+}
+
+.container {
+    width: calc(100% - 160px); /* 与导航栏保持一致 */
+    margin: 0 80px; /* 左右80px边距，与导航栏对齐 */
+    padding: 40px 0;
+    max-width: none; /* 移除最大宽度限制 */
+}
+
+/* Memory Lane 部分 */
+.memory-lane-section {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.memory-title {
+    font-size: clamp(32px, 3vw, 48px); /* 响应式字体大小 */
+    color: #b55043;
+    margin: 2.5vw 0 3vw;
+    font-weight: 300;
+    font-family: 'Georgia', serif;
+}
+
+.memory-description {
+    color: #333;
+    line-height: 1.8;
+    width: 100%; /* 填满container宽度 */
+    max-width: none;
+    margin: 0 0 80px 0; /* 由container控制左右边距 */
+    font-size: clamp(14px, 1vw, 16px); /* 响应式字体 */
+    text-align: justify;
+    padding: 0;
+}
+
+/* 时间线 */
+.timeline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%; /* 填满container宽度 */
+    max-width: none;
+    margin: 0; /* 由container控制左右边距 */
+    padding: 0;
+}
+
+.timeline-item {
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.year {
+    font-size: clamp(16px, 1.25vw, 20px); /* 响应式字体 */
+    color: #b55043;
+    font-weight: 600;
+    margin-bottom: 1.25vw;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    letter-spacing: 0.0625vw;
+    text-align: center;
+}
+
+.timeline-image {
+    width: clamp(120px, 11.25vw, 180px); /* 响应式尺寸 */
+    height: clamp(120px, 11.25vw, 180px);
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 0.5vw 1.5vw rgba(181, 80, 67, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-image:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(181, 80, 67, 0.3);
+}
+
+.timeline-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.timeline-image:hover img {
+    transform: scale(1.1);
+}
+
+/* Behind The Scenes 人物故事部分 */
+.stories-section {
+    margin-top: 6.25vw;
+}
+
+.story-card {
+    background: #6b3e33;
+    color: white;
+    border-radius: clamp(10px, 0.9375vw, 15px);
+    overflow: hidden;
+    margin-bottom: 2.5vw;
+    display: flex;
+    align-items: stretch;
+    min-height: clamp(300px, 25vw, 400px);
+}
+
+.story-card.reverse {
+    flex-direction: row-reverse;
+    background: transparent; /* 第2和第4个卡片无背景色 */
+    color: #333; /* 文字改为深色 */
+}
+
+.story-image {
+    flex: 0 0 35%;
+    min-height: clamp(300px, 25vw, 400px);
+    position: relative;
+}
+
+.story-image.placeholder {
+    background: #8b5a4a;
+}
+
+.story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.story-content {
+    flex: 1;
+    padding: clamp(30px, 3.125vw, 50px) clamp(40px, 3.75vw, 60px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.story-content h3 {
+    font-size: clamp(18px, 1.5vw, 24px);
+    margin-bottom: 1.5625vw;
+    font-weight: 400;
+    letter-spacing: 0.0625vw;
+    font-family: 'Georgia', serif;
+}
+
+.story-content p {
+    line-height: 1.8;
+    margin-bottom: 1.25vw;
+    font-size: clamp(12px, 0.875vw, 14px);
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.story-card.reverse .story-content p {
+    color: #333; /* reverse卡片的段落文字为深色 */
+}
+
+.story-content .author {
+    text-align: right;
+    font-style: italic;
+    margin-top: 1.875vw;
+    font-size: clamp(13px, 0.9375vw, 15px);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.story-card.reverse .story-content .author {
+    color: #666; /* reverse卡片的署名为深灰色 */
+}
+
+.gallery-section {
+    margin-bottom: 60px;
+}
+
+.gallery-grid {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.gallery-item {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.scenes-section {
+    margin-bottom: 60px;
+}
+
+.scene-card {
+    background: #8b4539;
+    color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+}
+
+.scene-card:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.scene-image {
+    flex: 0 0 300px;
+}
+
+.scene-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.scene-content {
+    flex: 1;
+    padding: 40px;
+}
+
+.scene-content h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.scene-content p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    .timeline {
+        flex-wrap: wrap;
+        gap: 40px;
+    }
+    
+    .timeline-item {
+        flex: 0 0 calc(50% - 20px);
+        margin-bottom: 40px;
+    }
+    
+    .timeline-image {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: calc(100% - 40px);
+        margin: 0 20px;
+    }
+    
+    .memory-title {
+        font-size: 36px;
+    }
+    
+    .memory-description {
+        font-size: 14px;
+        text-align: left;
+    }
+    
+    .timeline {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .timeline-item {
+        flex: none;
+        width: 100%;
+        margin-bottom: 30px;
+    }
+    
+    .timeline-image {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .story-card,
+    .story-card.reverse {
+        flex-direction: column;
+        min-height: auto;
+    }
+    
+    .story-image {
+        flex: none;
+        width: 100%;
+        min-height: 250px;
+    }
+    
+    .story-content {
+        padding: 30px 25px;
+    }
+    
+    .story-content h3 {
+        font-size: 20px;
+    }
+    
+    .story-content p {
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,123 @@
+.page-title {
+    font-size: 36px;
+    color: #333;
+    text-align: left;
+    margin-bottom: 10px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    text-align: left;
+    color: #888;
+    margin-bottom: 40px;
+    font-size: 13px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px; /* 增大间距，等比例放大 */
+    width: 100%; /* 填满container的宽度 */
+    margin: 0; /* 移除边距，由container控制 */
+}
+
+.product-card {
+    background: transparent;
+    overflow: hidden;
+    transition: transform 0.3s;
+    text-align: left;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+}
+
+.product-image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    margin-bottom: 15px;
+    border-radius: 2px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.product-label {
+    color: #b8a08e;
+    font-size: 11px;
+    margin: 0 0 8px 0;
+    padding: 0;
+    text-transform: capitalize;
+}
+
+.product-card h3 {
+    font-size: 16px;
+    color: #4a3f34;
+    margin: 0 0 10px 0;
+    padding: 0;
+    font-weight: normal;
+}
+
+.price {
+    color: #4a3f34;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 15px 0;
+    padding: 0;
+}
+
+.select-btn {
+    padding: 12px 25px;
+    background: #b55043;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-block;
+    position: relative;
+    transform: translateY(0);
+    box-shadow: 0 4px 8px rgba(181, 80, 67, 0.2);
+}
+
+.select-btn:hover {
+    background: #a04035;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(181, 80, 67, 0.3);
+}
+
+.select-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(181, 80, 67, 0.2);
+}
+
+body {
+    background-color: #fef5e6;
+}
+
+.container {
+    width: calc(100% - 160px); /* 总宽度减去左右边距160px */
+    margin: 0 80px; /* 左右80px边距，与导航栏对齐 */
+    padding: 40px 0; /* 上下内边距 */
+    max-width: none; /* 移除最大宽度限制 */
+}
+
+@media (max-width: 992px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,421 @@
+.main-wrapper {
+    max-width: none; /* 移除最大宽度限制 */
+    width: 100%; /* 全宽显示 */
+    margin: 0;
+    background: rgb(254, 245, 230);
+}
+
+.hero {
+    width: 100vw; /* 使用视窗宽度 */
+    margin: 0;
+    margin-left: calc(-50vw + 50%); /* 突破容器限制，向左扩展到屏幕边缘 */
+    padding: 0;
+    text-align: center;
+    position: relative;
+    height: 70vh; /* 设置固定高度为视窗高度的70% */
+    overflow: hidden; /* 隐藏溢出部分 */
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%; /* 填满整个hero容器高度 */
+    display: block;
+    object-fit: cover; /* 保持比例的同时填满整个区域 */
+    object-position: center; /* 居中显示 */
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 150px; /* 渐变高度 */
+    background: linear-gradient(to bottom, rgb(254, 245, 230) 0%, rgba(254, 245, 230, 0) 100%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.content-sections {
+    background: rgb(254, 245, 230);
+    padding: 40px 0;
+}
+
+.content-section {
+    display: flex;
+    width: calc(100% - 80px); /* 总宽度减去左右边距80px */
+    margin: 60px 40px; /* 上下60px，左右40px边距 */
+    background: rgb(254, 245, 230);
+    min-height: 400px;
+    padding: 0;
+}
+
+.content-section.reverse {
+    flex-direction: row-reverse;
+}
+
+.content-left {
+    flex: 1;
+    position: relative;
+    background: #000;
+    overflow: hidden;
+    min-height: 300px;
+}
+
+.image-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.section-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7; /* 让图片变暗以便显示文字 */
+}
+
+.image-overlay-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    z-index: 2;
+}
+
+.overlay-title {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 42px;
+    color: white;
+    margin-bottom: 20px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.overlay-subtitle {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #fff;
+    margin: 0;
+    text-transform: capitalize;
+    font-weight: 600;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 20px 10px;
+    width: 100%;
+    box-sizing: border-box;
+    letter-spacing: 0.5px;
+}
+
+.content-right {
+    flex: 1;
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: rgb(254, 245, 230);
+}
+
+.about-title {
+    font-size: 18px;
+    color: #e07b69;
+    margin-bottom: 30px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: capitalize; /* 效果图是 Title Case 不是全大写 */
+    font-family: sans-serif;
+}
+
+.content-right p {
+    color: #444;
+    line-height: 2.2;
+    font-size: 11px;
+    margin-bottom: 0;
+    font-family: sans-serif;
+    letter-spacing: 0.5px;
+    max-width: 500px; /* 限制文字宽度以优化阅读体验 */
+}
+
+/* 特定文本对齐调整 */
+.content-right.text-left-align {
+    text-align: center; /* 效果图中中间部分也是居中对齐的 */
+}
+
+.centered-text {
+    text-align: center;
+}
+
+.video-section {
+    background: rgb(254, 245, 230);
+    padding: 40px 0;
+}
+
+.video-section .container {
+    width: calc(100% - 80px); /* 总宽度减去左右边距80px */
+    margin: 0 40px; /* 左右40px边距，与content-section保持一致 */
+    padding: 0; /* 移除默认的padding */
+    max-width: none; /* 移除最大宽度限制 */
+}
+
+.video-wrapper {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    cursor: pointer;
+}
+
+.video-preview {
+    position: relative;
+    width: 100%;
+    height: auto;
+}
+
+.video-cover {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    display: block;
+}
+
+.youtube-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 48px;
+    z-index: 10;
+}
+
+.video-preview:hover .ytp-large-play-button-bg {
+    fill: #cc0000; /* 悬停时颜色变深 */
+    transition: fill .1s cubic-bezier(0.0,0.0,0.2,1);
+}
+
+.video-iframe {
+    width: 100%;
+    height: 500px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.contact-section {
+    background: url('../home/门店.png') center/cover no-repeat;
+    padding: 40px 0; /* 减小上下 padding */
+    position: relative;
+    /* min-height: 700px; 移除最小高度限制，让其紧凑 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-overlay-container {
+    background: rgba(255, 255, 255, 0.15);
+    max-width: 1200px;
+    width: 95%; /* 略微增加宽度 */
+    margin: 0 auto;
+    padding: 30px; /* 减小内部 padding */
+    border-radius: 15px;
+    color: white;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 28px; /* 减小标题字号 */
+    color: white;
+    margin-bottom: 25px; /* 减小标题下间距 */
+    font-family: 'Georgia', serif;
+    font-weight: normal;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1fr 1.1fr; /* 微调列宽 */
+    gap: 30px; /* 减小列间距 */
+    align-items: start;
+}
+
+.contact-col h3 {
+    color: white;
+    font-size: 18px; /* 减小列标题字号 */
+    margin-bottom: 15px; /* 减小列标题下间距 */
+    text-align: center;
+    font-weight: normal;
+    font-family: 'Georgia', serif;
+}
+
+/* Map Column */
+.map-wrapper {
+    background: white;
+    padding: 0;
+    border: 3px solid white;
+    border-radius: 2px;
+    height: 200px; /* 大幅减小地图高度 */
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.map-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Info Column */
+.info-content {
+    margin-bottom: 20px;
+    padding-left: 10px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 12px; /* 减小条目间距 */
+}
+
+.info-item .icon {
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+    color: #ffc107;
+}
+
+.info-item .icon svg {
+    fill: #ffc107;
+}
+
+.info-item p {
+    color: white;
+    font-size: 13px;
+    line-height: 1.4; /* 减小行高 */
+    margin: 0;
+    text-align: left;
+    font-family: sans-serif;
+}
+
+.social-icons-row {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.social-btn {
+    width: 30px; /* 稍微减小图标尺寸 */
+    height: 30px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+/* Form Column */
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px; /* 减小 Radio 间距 */
+    margin-bottom: 15px;
+    padding-left: 5px;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: sans-serif;
+}
+
+/* 自定义单选框样式：打勾 */
+.radio-group input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    margin-right: 10px;
+    width: 16px;
+    height: 16px;
+    border: 1px solid white;
+    border-radius: 50%; /* 圆形边框 */
+    display: grid;
+    place-content: center;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.radio-group input[type="radio"]::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    transform: scale(0);
+    transition: 120ms transform ease-in-out;
+    box-shadow: inset 1em 1em white;
+    transform-origin: center;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.radio-group input[type="radio"]:checked::before {
+    transform: scale(1);
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* 减小输入框间距 */
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 8px 12px; /* 减小输入框 padding */
+    border: none;
+    border-radius: 5px;
+    background: white;
+    color: #333;
+    font-size: 13px;
+    font-family: sans-serif;
+}
+
+.submit-btn-blue {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 25px; /* 减小按钮 padding */
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: 500;
+    float: right;
+    transition: background 0.3s;
+}
+
+.submit-btn-blue:hover {
+    background-color: #0069d9;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-overlay-container {
+        padding: 30px 20px;
+    }
+}

@@ -1,0 +1,74 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background-color: rgb(254, 245, 230);
+    color: #333;
+    line-height: 1.6;
+}
+
+.navbar {
+    background-color: rgb(254, 245, 230);
+    padding: 25px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(232, 228, 216, 0.6);
+}
+
+.nav-container {
+    max-width: none; /* 移除最大宽度限制 */
+    width: calc(100% - 160px); /* 总宽度减去左右边距160px */
+    margin: 0 80px; /* 左右80px边距 */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    gap: 80px; /* 等比例放大导航项间距从60px到80px */
+}
+
+.nav-left {
+    justify-content: flex-start;
+}
+
+.nav-right {
+    justify-content: flex-end;
+}
+
+.logo {
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.logo img {
+    height: 45px;
+    width: auto;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #8b7355;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: color 0.3s;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.nav-link:hover {
+    color: #5a4a38;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}

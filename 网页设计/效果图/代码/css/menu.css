@@ -1,0 +1,74 @@
+/* 菜单页面基础样式 */
+body {
+    background-color: rgb(254, 245, 230); /* 用户指定的新背景色 */
+    margin: 0;
+    padding: 0;
+    font-family: 'Times New Roman', serif;
+}
+
+/* 菜单页面容器 */
+.container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    background: rgb(254, 245, 230);
+}
+
+/* 双列布局 */
+.menu-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    width: calc(100% - 80px); /* 总宽度减去左右边距80px */
+    margin: 0 40px; /* 左右40px边距 */
+    background: rgb(254, 245, 230);
+    align-items: start;
+    position: relative;
+}
+
+/* 中间分割线 - 与logo对齐（页面正中心） */
+.menu-layout::before {
+    content: '';
+    position: fixed;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: #000;
+    transform: translateX(-50%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 菜单列 */
+.menu-column {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* 菜单图片 */
+.menu-section-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .menu-layout {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+    }
+    
+    .container {
+        padding: 10px;
+    }
+    
+    .menu-section-img {
+        max-width: 100%;
+    }
+}

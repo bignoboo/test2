@@ -1,0 +1,246 @@
+body {
+    background-color: #fff;
+    font-family: 'Arial', sans-serif;
+}
+
+.container {
+    width: calc(100% - 160px); /* 总宽度减去左右边距160px */
+    margin: 0 80px; /* 左右80px边距，与导航栏对齐 */
+    padding: 40px 0; /* 只保留上下padding */
+    max-width: none; /* 移除最大宽度限制 */
+}
+
+/* Review Banner */
+.review-banner {
+    background: #b55043;
+    padding: 40px 40px; /* 增加上下padding从20px到40px */
+    border-radius: 15px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    box-shadow: 0 4px 10px rgba(181, 80, 67, 0.2);
+    min-height: 100px; /* 添加最小高度 */
+}
+
+.user-avatar-placeholder {
+    width: 60px; /* 增加头像大小从50px到60px */
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.user-avatar-placeholder svg {
+    width: 32px;
+    height: 32px;
+    fill: #ccc;
+}
+
+.banner-text {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 5px;
+}
+
+.add-review-text {
+    color: white;
+    font-size: 15px;
+    margin-bottom: 8px;
+    font-family: 'Arial', sans-serif;
+    font-weight: 500;
+}
+
+.add-review-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    color: white;
+    font-size: 15px;
+    font-family: 'Arial', sans-serif;
+    padding: 8px 0;
+    outline: none;
+}
+
+.add-review-input::placeholder {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.add-review-input:focus {
+    border-bottom-color: white;
+}
+
+.review-line {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.6);
+    width: 100%;
+}
+
+/* Shop Info */
+.shop-info {
+    margin-bottom: 40px;
+    padding-left: 5px;
+}
+
+.shop-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 5px;
+}
+
+.coffee-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: #4267b2;
+}
+
+.shop-name {
+    font-size: 22px;
+    color: #222;
+    font-weight: 500;
+    margin: 0;
+}
+
+.shop-address {
+    color: #999;
+    font-size: 12px;
+    margin-bottom: 12px;
+    padding-left: 40px;
+    margin-top: 0;
+}
+
+.shop-rating-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 0;
+}
+
+.rating-score {
+    font-size: 36px;
+    font-weight: bold;
+    color: #f4b400;
+    line-height: 1;
+}
+
+.rating-stars {
+    color: #f4b400;
+    font-size: 18px;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+}
+
+.review-count {
+    color: #888;
+    font-size: 12px;
+    margin-left: 0;
+}
+
+/* Reviews Grid */
+.reviews-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 50px;
+    row-gap: 40px;
+}
+
+.review-card {
+    background: transparent;
+    padding: 0;
+}
+
+.review-header {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+}
+
+.user-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #eee;
+}
+
+.review-info h4 {
+    font-size: 14px;
+    color: #000;
+    margin: 0 0 4px 0;
+    font-weight: 700;
+}
+
+.rating-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stars {
+    color: #f4b400;
+    font-size: 13px;
+    letter-spacing: 0;
+}
+
+.time {
+    color: #999;
+    font-size: 11px;
+}
+
+.review-text {
+    color: #444;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.more-link {
+    color: #888;
+    text-decoration: none;
+}
+
+/* Google Footer */
+.google-footer {
+    margin-top: 40px;
+    color: #888;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.g-blue { color: #4285f4; font-weight: bold; font-family: 'Product Sans', Arial, sans-serif; font-size: 16px;}
+.g-red { color: #ea4335; font-weight: bold; font-family: 'Product Sans', Arial, sans-serif; font-size: 16px;}
+.g-yellow { color: #fbbc05; font-weight: bold; font-family: 'Product Sans', Arial, sans-serif; font-size: 16px;}
+.g-green { color: #34a853; font-weight: bold; font-family: 'Product Sans', Arial, sans-serif; font-size: 16px;}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .reviews-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .reviews-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .shop-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .shop-address {
+        padding-left: 0;
+    }
+}
